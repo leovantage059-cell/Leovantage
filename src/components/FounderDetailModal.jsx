@@ -24,6 +24,10 @@ export default function FounderDetailModal({ founder, onClose }) {
 
   if (!founder) return null;
 
+  const safeLinkedInUrl = /^https?:\/\//i.test(founder.social?.linkedin || '')
+    ? founder.social.linkedin
+    : 'https://linkedin.com';
+
   return (
     <div
       className="founder-modal-backdrop"
@@ -78,9 +82,9 @@ export default function FounderDetailModal({ founder, onClose }) {
             {/* Social / Direct Connect Buttons */}
             <div className="founder-connect-row">
               <a
-                href={founder.social?.linkedin || '#'}
+                href={safeLinkedInUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="founder-social-btn"
                 title="LinkedIn Profile"
               >

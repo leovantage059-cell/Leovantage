@@ -235,16 +235,26 @@ export async function submitContactInquiry(briefData) {
 
   const { name, email, phone, service, budget, timeline, message } = briefData;
 
-  // Validation
-  const trimmedName = (name || '').trim();
-  const trimmedEmail = (email || '').trim().toLowerCase();
-  const trimmedService = (service || '').trim();
+  // Validation & Sanitization
+  const sanitizeField = (val, maxLen) =>
+    Array.from(String(val || ''))
+      .filter((ch) => {
+        const code = ch.charCodeAt(0);
+        return code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127);
+      })
+      .join('')
+      .trim()
+      .slice(0, maxLen);
+
+  const trimmedName = sanitizeField(name, 100);
+  const trimmedEmail = sanitizeField(email, 120).toLowerCase();
+  const trimmedService = sanitizeField(service, 100);
 
   if (trimmedName.length < 2 || trimmedName.length > 100) {
     throw new Error('Please provide your name (2 to 100 characters).');
   }
 
-  const emailRegex = /^[^@]+@[^@]+\.[^@]+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(trimmedEmail)) {
     throw new Error('Please enter a valid work email address.');
   }
@@ -265,16 +275,15 @@ export async function submitContactInquiry(briefData) {
   const payload = {
     name: trimmedName,
     email: trimmedEmail,
-    phone: (phone || '').trim(),
+    phone: sanitizeField(phone, 30),
     service: trimmedService,
-    budget: (budget || '').trim(),
-    timeline: (timeline || 'Immediately (Within 3 weeks)').trim(),
-    message: (message || '').trim(),
+    budget: sanitizeField(budget, 80),
+    timeline: sanitizeField(timeline || 'Immediately (Within 3 weeks)', 80),
+    message: sanitizeField(message, 2500),
     status: 'New',
     createdAt: serverTimestamp(),
-    submittedAt: new Date().toISOString(),
-    source: 'Website Contact Page',
-    userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : 'Unknown'
+    submittedAt: new Date().toISOString().slice(0, 40),
+    source: 'Website Contact Page'
   };
 
   const docRef = await addDoc(collection(db, 'inquiries'), payload);

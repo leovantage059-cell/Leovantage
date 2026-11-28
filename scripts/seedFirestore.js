@@ -246,8 +246,12 @@ async function runSeed() {
   });
   summary.settings++;
 
-  // 9. Admin Allowlist
-  const defaultAdmins = ['gulesh788@gmail.com', 'leovantage059@gmail.com'];
+  // 9. Admin Allowlist (loaded from .env ADMIN_EMAILS / VITE_ADMIN_EMAILS or --admin-email flag)
+  const rawAdminEnv = envVars.ADMIN_EMAILS || process.env.ADMIN_EMAILS || envVars.VITE_ADMIN_EMAILS || '';
+  const defaultAdmins = rawAdminEnv
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
   if (adminEmail && !defaultAdmins.includes(adminEmail)) {
     defaultAdmins.push(adminEmail);
   }
