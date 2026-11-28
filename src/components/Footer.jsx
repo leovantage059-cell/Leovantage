@@ -1,18 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Logo from './Logo';
 
 export default function Footer({ navigate }) {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
-    setEmail('');
-    setTimeout(() => setSubscribed(false), 4000);
-  };
-
   const handleLink = (route, e) => {
     e.preventDefault();
     navigate(route);
@@ -147,34 +136,39 @@ export default function Footer({ navigate }) {
             </ul>
           </div>
 
-          {/* Col 4: Newsletter & Contact */}
-          <div>
-            <div className="footer-col-title">NEWSLETTER</div>
-            <p style={{ fontSize: '0.85rem', color: 'var(--muted-light)', marginBottom: '14px' }}>
-              Practical web and design tips delivered monthly. No spam.
+          {/* Col 4: Studio Inquiries & Agency Contact */}
+          <div className="footer-col-contact">
+            <div className="footer-col-title">START A PROJECT</div>
+            <div className="footer-status-pill">
+              <span className="footer-status-dot" />
+              <span>Available for New Projects</span>
+            </div>
+            <p className="footer-inquiry-desc">
+              Have an idea or need to modernize your web platform? We help founders &amp; businesses plan, build, and launch custom digital products.
             </p>
-            <form className="newsletter-form" onSubmit={handleSubscribe}>
-              <input
-                type="email"
-                className="newsletter-input"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <button type="submit" className="newsletter-submit">
-                SUBSCRIBE
-              </button>
-            </form>
-            {subscribed && (
-              <div style={{ color: 'var(--brand-lime)', fontSize: '0.8rem', marginBottom: '12px' }}>
-                ✓ Thank you for subscribing!
+            <a
+              href="#/contact"
+              className="footer-cta-btn"
+              onClick={(e) => handleLink('contact', e)}
+            >
+              <span>DISCUSS YOUR PROJECT</span>
+              <span className="footer-cta-arrow">↗</span>
+            </a>
+            <div className="footer-contact-details">
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon">📍</span>
+                <span>Bengaluru, Karnataka, India</span>
               </div>
-            )}
-            <div style={{ fontSize: '0.82rem', color: 'var(--muted-light)' }}>
-              <span>📍 Bengaluru, Karnataka, India</span>
-              <br />
-              <span>✉️ hello@leovantage.com</span>
+              <div className="footer-contact-item">
+                <span className="footer-contact-icon">✉️</span>
+                <a href="mailto:hello@leovantage.com" className="footer-contact-link">
+                  hello@leovantage.com
+                </a>
+              </div>
+              <div className="footer-contact-item footer-response-badge">
+                <span className="footer-contact-icon">⚡</span>
+                <span>Typical response time: &lt; 24 hours</span>
+              </div>
             </div>
           </div>
         </div>
