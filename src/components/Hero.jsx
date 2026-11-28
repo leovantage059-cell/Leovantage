@@ -179,15 +179,12 @@ export default function Hero({ navigate }) {
 
   return (
     <section className={`hero-section ${isLoaded ? 'hero-revealed' : ''}`} id="heroSection" ref={heroRef}>
-      {/* Dynamic Purple-Lavender Mesh Gradient Aurora Blobs */}
+      {/* Dynamic Ambient Purple Glow Atmosphere */}
       <div className="hero-mesh-backdrop" aria-hidden="true">
-        <div className="mesh-orb mesh-orb-1" />
-        <div className="mesh-orb mesh-orb-2" />
-        <div className="mesh-orb mesh-orb-3" />
-        <div className="mesh-orb mesh-orb-4" />
-        <div className="mesh-orb mesh-orb-center" />
-        <div className="mesh-silk-wave" />
-        <div className="mesh-silk-ribbons" />
+        <div className="hero-glow hero-glow-1" />
+        <div className="hero-glow hero-glow-2" />
+        <div className="hero-glow hero-glow-3" />
+        <div className="hero-glow hero-glow-4" />
       </div>
 
       {/* Interactive Cursor Spotlight Follower (Toned down & balanced lighting) */}

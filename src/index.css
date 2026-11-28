@@ -898,200 +898,213 @@ img, svg {
   perspective: 1200px;
 }
 
-/* Organic Purple-Lavender Mesh Gradient Layer */
+/* Organic Ambient Purple Glow Backdrop */
 .hero-mesh-backdrop {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  filter: blur(45px) saturate(140%);
-  -webkit-filter: blur(45px) saturate(140%);
-  opacity: 0.92;
-  transform: translateZ(0);
-  contain: paint;
-  will-change: transform;
+  background: radial-gradient(ellipse 92% 72% at 50% 26%, #34146E 0%, #1F0E47 46%, #110C2A 78%, #0B0E1C 100%);
 }
 
-/* Interactive Cursor Spotlight Follower (Toned down, perfectly balanced lighting) */
+/* Flowing diagonal purple light wave (zero extra DOM nodes) */
+.hero-mesh-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(
+    ellipse 60% 34% at 50% 50%,
+    rgba(147, 51, 234, 0.62) 0%,
+    rgba(124, 58, 237, 0.38) 45%,
+    rgba(88, 28, 135, 0.12) 72%,
+    transparent 86%
+  );
+  mix-blend-mode: screen;
+  filter: blur(36px);
+  -webkit-filter: blur(36px);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: ambientPurpleWave 5.5s ease-in-out infinite alternate;
+}
+
+/* Interactive Cursor Spotlight Follower (Pure Royal Purple tone, no white glare) */
 .hero-cursor-follower {
   position: absolute;
   top: 0;
   left: 0;
-  width: 540px;
-  height: 540px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(196, 181, 253, 0.26) 0%,
-    rgba(167, 139, 250, 0.17) 28%,
-    rgba(139, 92, 246, 0.08) 52%,
-    transparent 72%
+    rgba(147, 51, 234, 0.24) 0%,
+    rgba(124, 58, 237, 0.14) 36%,
+    rgba(88, 28, 135, 0.05) 62%,
+    transparent 76%
   );
   transform: translate3d(
-    calc(var(--cursor-x, 50vw) - 270px),
-    calc(var(--cursor-y, 350px) - 270px),
+    calc(var(--cursor-x, 50vw) - 260px),
+    calc(var(--cursor-y, 350px) - 260px),
     0
   );
-  mix-blend-mode: screen;
-  filter: blur(40px);
-  opacity: var(--cursor-glow-opacity, 0.65);
+  filter: blur(42px);
+  opacity: var(--cursor-glow-opacity, 0.55);
   transition: opacity 0.35s ease;
   will-change: transform, opacity;
   z-index: 2;
 }
 
-/* Orb 1: Upper-left lavender silk bloom */
-.mesh-orb-1 {
+/* Shared base for GPU-composited pure-purple ambient glow layers */
+.hero-glow {
   position: absolute;
-  top: -10%;
-  left: 4%;
-  width: 720px;
-  height: 580px;
-  border-radius: 50% 45% 60% 40%;
-  background: radial-gradient(circle, rgba(147, 112, 219, 0.65) 0%, rgba(109, 40, 217, 0.44) 48%, rgba(76, 29, 149, 0) 75%);
-  animation: slowmoDrift1 26s ease-in-out infinite alternate;
-}
-
-/* Orb 2: Upper-right luminous violet/purple sweep */
-.mesh-orb-2 {
-  position: absolute;
-  top: 0%;
-  right: -6%;
-  width: 820px;
-  height: 660px;
-  border-radius: 40% 60% 45% 55%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.58) 0%, rgba(124, 58, 237, 0.46) 42%, rgba(91, 33, 182, 0) 72%);
-  animation: slowmoDrift2 30s ease-in-out infinite alternate;
-}
-
-/* Orb 3: Center-left soft amethyst light wave */
-.mesh-orb-3 {
-  position: absolute;
-  top: 32%;
-  left: 12%;
-  width: 680px;
-  height: 560px;
-  border-radius: 55% 45% 50% 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.50) 0%, rgba(76, 29, 149, 0.35) 55%, rgba(11, 14, 28, 0) 75%);
-  animation: slowmoDrift3 34s ease-in-out infinite alternate;
-}
-
-/* Orb 4: Center-right radiant lavender crest */
-.mesh-orb-4 {
-  position: absolute;
-  top: 18%;
-  right: 12%;
-  width: 720px;
-  height: 580px;
-  border-radius: 48% 52% 42% 58%;
-  background: radial-gradient(circle, rgba(196, 181, 253, 0.52) 0%, rgba(147, 51, 234, 0.40) 45%, rgba(109, 40, 217, 0) 70%);
-  animation: slowmoDrift4 28s ease-in-out infinite alternate;
-}
-
-/* Orb Center: Radiant central glowing core */
-.mesh-orb-center {
-  position: absolute;
-  top: 16%;
-  left: 26%;
-  width: 760px;
-  height: 620px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.38) 0%, rgba(109, 40, 217, 0.26) 48%, rgba(30, 27, 75, 0) 75%);
-  animation: slowmoDriftCenter 22s ease-in-out infinite alternate;
+  pointer-events: none;
   mix-blend-mode: screen;
+  filter: blur(34px);
+  -webkit-filter: blur(34px);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
-/* Silk Wave: Angled layered gradient ripples reminiscent of reference image folds */
-.mesh-silk-wave {
-  position: absolute;
-  top: -25%;
-  left: -20%;
-  width: 145%;
-  height: 145%;
-  background: linear-gradient(
-    132deg,
-    transparent 0%,
-    rgba(139, 92, 246, 0.10) 18%,
-    rgba(167, 139, 250, 0.22) 36%,
-    rgba(124, 58, 237, 0.18) 52%,
-    rgba(147, 112, 219, 0.24) 68%,
-    rgba(76, 29, 149, 0.12) 85%,
-    transparent 100%
+/* Glow 1: Upper-left vivid amethyst-purple wave (4.2s cycle) */
+.hero-glow-1 {
+  top: -8%;
+  left: -8%;
+  width: clamp(300px, 38vw, 540px);
+  height: clamp(230px, 30vw, 400px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.90) 0%,
+    rgba(124, 58, 237, 0.55) 40%,
+    rgba(88, 28, 135, 0.16) 68%,
+    transparent 78%
   );
-  mix-blend-mode: screen;
-  animation: slowmoWaveFlow 38s linear infinite;
-  transform: translate3d(
-    calc(var(--interact-x2, 0px) * 0.4),
-    calc(var(--interact-y2, 0px) * 0.4),
-    0
+  animation: ambientGlowFloat1 4.2s ease-in-out infinite alternate;
+}
+
+/* Glow 2: Upper-right vibrant royal-purple sweep (5.0s cycle, out-of-phase) */
+.hero-glow-2 {
+  top: -4%;
+  right: -8%;
+  width: clamp(320px, 40vw, 580px);
+  height: clamp(240px, 32vw, 420px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(147, 51, 234, 0.90) 0%,
+    rgba(109, 40, 217, 0.56) 42%,
+    rgba(76, 29, 149, 0.18) 68%,
+    transparent 78%
   );
+  animation: ambientGlowFloat2 5.0s ease-in-out -1.8s infinite alternate;
 }
 
-/* Silk Ribbons: Soft undulating diagonal fabric folds like reference image */
-.mesh-silk-ribbons {
-  position: absolute;
-  inset: -15%;
-  background: repeating-linear-gradient(
-    128deg,
-    transparent 0%,
-    transparent 16%,
-    rgba(196, 181, 253, 0.08) 22%,
-    rgba(167, 139, 250, 0.16) 28%,
-    rgba(124, 58, 237, 0.10) 34%,
-    transparent 42%,
-    transparent 58%
+/* Glow 3: Lower-left rich violet-purple swell across bottom/laptop (5.8s cycle) */
+.hero-glow-3 {
+  bottom: -10%;
+  left: -4%;
+  width: clamp(320px, 42vw, 600px);
+  height: clamp(230px, 28vw, 390px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(124, 58, 237, 0.88) 0%,
+    rgba(91, 33, 182, 0.52) 44%,
+    rgba(59, 7, 100, 0.16) 70%,
+    transparent 80%
   );
-  mix-blend-mode: screen;
-  animation: slowmoRibbonSway 28s ease-in-out infinite alternate;
-  transform: translate3d(
-    calc(var(--interact-x1, 0px) * -0.3),
-    calc(var(--interact-y1, 0px) * -0.3),
-    0
+  animation: ambientGlowFloat3 5.8s ease-in-out -3.1s infinite alternate;
+}
+
+/* Glow 4: Mid-right bright orchid-purple floating highlight (4.6s cycle) */
+.hero-glow-4 {
+  top: 24%;
+  right: 6%;
+  width: clamp(260px, 34vw, 460px);
+  height: clamp(210px, 26vw, 360px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 85, 247, 0.84) 0%,
+    rgba(147, 51, 234, 0.46) 42%,
+    rgba(88, 28, 135, 0.12) 68%,
+    transparent 78%
   );
+  animation: ambientGlowFloat4 4.6s ease-in-out -1.2s infinite alternate;
 }
 
-@keyframes slowmoDrift1 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 50% 45% 60% 40%; }
-  50% { transform: translate(50px, 35px) scale(1.08) rotate(10deg); border-radius: 42% 58% 48% 52%; }
-  100% { transform: translate(-30px, 55px) scale(0.95) rotate(-8deg); border-radius: 52% 48% 52% 48%; }
+@keyframes ambientPurpleWave {
+  0% {
+    transform: translate3d(-18vw, -8vh, 0) rotate(-14deg) scale(0.88);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(14vw, 6vh, 0) rotate(10deg) scale(1.18);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-4vw, 16vh, 0) rotate(-6deg) scale(0.96);
+    opacity: 0.24;
+  }
 }
 
-@keyframes slowmoDrift2 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 42% 58% 46% 54%; }
-  50% { transform: translate(-55px, 45px) scale(1.10) rotate(-12deg); border-radius: 55% 45% 52% 48%; }
-  100% { transform: translate(35px, -35px) scale(0.94) rotate(8deg); border-radius: 46% 54% 44% 56%; }
+@keyframes ambientGlowFloat1 {
+  0% {
+    transform: translate3d(-8vw, -4vh, 0) rotate(-10deg) scale(0.82, 1.06);
+    opacity: 0.12;
+  }
+  48% {
+    transform: translate3d(32vw, 16vh, 0) rotate(12deg) scale(1.24, 0.90);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate3d(14vw, 32vh, 0) rotate(-6deg) scale(0.92, 1.12);
+    opacity: 0.18;
+  }
 }
 
-@keyframes slowmoDrift3 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate(45px, -45px) scale(1.06) rotate(6deg); }
-  100% { transform: translate(-40px, 30px) scale(0.96) rotate(-5deg); }
+@keyframes ambientGlowFloat2 {
+  0% {
+    transform: translate3d(8vw, -4vh, 0) rotate(10deg) scale(1.20, 0.88);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(-34vw, 20vh, 0) rotate(-12deg) scale(0.80, 1.14);
+    opacity: 0.12;
+  }
+  100% {
+    transform: translate3d(-14vw, 4vh, 0) rotate(6deg) scale(1.18, 0.94);
+    opacity: 0.92;
+  }
 }
 
-@keyframes slowmoDrift4 {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate(-45px, -35px) scale(1.08) rotate(-8deg); }
-  100% { transform: translate(35px, 40px) scale(0.95) rotate(7deg); }
+@keyframes ambientGlowFloat3 {
+  0% {
+    transform: translate3d(-12vw, 6vh, 0) rotate(-8deg) scale(0.84, 1.08);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate3d(34vw, -22vh, 0) rotate(12deg) scale(1.22, 0.90);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(48vw, -2vh, 0) rotate(-5deg) scale(0.90, 1.10);
+    opacity: 0.18;
+  }
 }
 
-@keyframes slowmoDriftCenter {
-  0% { transform: scale(0.95) rotate(0deg); opacity: 0.85; }
-  50% { transform: scale(1.10) rotate(6deg); opacity: 0.98; }
-  100% { transform: scale(0.97) rotate(-5deg); opacity: 0.88; }
-}
-
-@keyframes slowmoWaveFlow {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(4deg) scale(1.04); }
-  100% { transform: rotate(0deg) scale(1); }
-}
-
-@keyframes slowmoRibbonSway {
-  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.65; }
-  50% { transform: translateY(24px) scale(1.04) rotate(2deg); opacity: 0.90; }
-  100% { transform: translateY(-20px) scale(0.98) rotate(-2deg); opacity: 0.70; }
+@keyframes ambientGlowFloat4 {
+  0% {
+    transform: translate3d(12vw, 16vh, 0) rotate(8deg) scale(0.78, 1.12);
+    opacity: 0.10;
+  }
+  52% {
+    transform: translate3d(-30vw, -14vh, 0) rotate(-12deg) scale(1.26, 0.88);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-4vw, -24vh, 0) rotate(6deg) scale(0.88, 1.06);
+    opacity: 0.14;
+  }
 }
 
 /* Subtle organic grain / film texture to eliminate banding and give silk tactile feel */
@@ -4288,6 +4301,10 @@ img, svg {
     padding-bottom: 40px;
     min-height: auto;
   }
+  .hero-glow {
+    filter: blur(24px);
+    -webkit-filter: blur(24px);
+  }
   .hero-stage-container {
     min-height: auto;
     height: auto;
@@ -4603,17 +4620,20 @@ img, svg {
 
   .marquee-track,
   .reviews-marquee-track,
-  .mesh-orb-1,
-  .mesh-orb-2,
-  .mesh-orb-3,
-  .mesh-orb-4,
-  .mesh-orb-center,
-  .mesh-silk-wave,
-  .mesh-silk-ribbons,
+  .hero-mesh-backdrop::after,
+  .hero-glow,
+  .hero-glow-1,
+  .hero-glow-2,
+  .hero-glow-3,
+  .hero-glow-4,
   .play-btn-glow-ring,
   .pulse-dot::after,
   .btn-scroll-down svg {
     animation: none !important;
+  }
+
+  .hero-glow {
+    opacity: 0.65;
   }
 
   .reviews-marquee-track {
