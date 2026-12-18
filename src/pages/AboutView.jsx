@@ -6,24 +6,24 @@ export default function AboutView() {
 
   const milestones = [
     {
-      year: '2023',
-      title: 'Studio Founded',
-      desc: 'Started as a focused web studio building custom websites and web applications.'
+      year: '01',
+      title: 'Founded in Durg (2026)',
+      desc: 'Started by Gulesh Patel and Nitin Sinha with a clear focus on helping growing businesses establish a strong online presence.'
     },
     {
-      year: '2024',
-      title: 'Mobile App Development',
-      desc: 'Expanded into cross-platform mobile development using React Native and Expo.'
+      year: '02',
+      title: 'Clean UI/UX Design',
+      desc: 'Designing intuitive, mobile-first interfaces that make websites easy to read, navigate, and trust.'
     },
     {
-      year: '2025',
-      title: 'Management & Finance Platforms',
-      desc: 'Launched major web platforms, including PID Education and Hisaab, serving active monthly users.'
+      year: '03',
+      title: 'Custom Web & App Builds',
+      desc: 'Developing fast, reliable React websites and web platforms tailored to real business workflows without template bloat.'
     },
     {
-      year: '2026',
-      title: 'Expanding Client Reach',
-      desc: 'Delivering custom websites and apps for growing businesses across multiple industries.'
+      year: '04',
+      title: 'Direct Founder Support',
+      desc: 'Transparent project milestones, clear communication, and hands-on support from initial planning through launch.'
     }
   ];
 
@@ -45,7 +45,7 @@ export default function AboutView() {
             <div className="sub-title">OUR MISSION</div>
             <h2 className="headline-section">HELPING BUSINESSES GROW ONLINE.</h2>
             <p style={{ color: 'var(--text-dark-secondary)', fontSize: '1.05rem', lineHeight: 1.7, marginTop: '18px' }}>
-              Founded by Rahul, Gulesh Patel, and Nitin Sinha, LeoVantage Web Studio was established with a simple goal:
+              Founded by Gulesh Patel and Nitin Sinha, LeoVantage Web Studio was established with a simple goal:
               to help businesses create websites and apps that are easy to use and support real business growth.
             </p>
             <p style={{ color: 'var(--text-dark-secondary)', fontSize: '1.05rem', lineHeight: 1.7, marginTop: '14px' }}>
@@ -58,7 +58,7 @@ export default function AboutView() {
             className={`milestones-card ${isRevealed ? 'is-revealed' : ''}`}
           >
             <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: '26px' }}>
-              Studio Milestones
+              Our Studio Approach
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', position: 'relative' }}>
               {/* Subtle connecting vertical timeline line */}

@@ -28,6 +28,18 @@ export default function FounderDetailModal({ founder, onClose }) {
     ? founder.social.linkedin
     : 'https://linkedin.com';
 
+  const safeInstagramUrl = /^https?:\/\//i.test(founder.social?.instagram || '')
+    ? founder.social.instagram
+    : null;
+
+  const whatsappDigits = (founder.social?.whatsapp || '').replace(/\D/g, '');
+  const ctaHref = whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+        founder.social?.whatsappMessage ||
+          `Hi ${founder.name}! I visited LeoVantage Web Studio and would love to connect regarding a project.`
+      )}`
+    : `mailto:${founder.social?.email || 'info@leovantagewebstudio.com'}?subject=Inquiry%20via%20LeoVantage%20Website`;
+
   return (
     <div
       className="founder-modal-backdrop"
@@ -64,18 +76,18 @@ export default function FounderDetailModal({ founder, onClose }) {
               />
               <div className="founder-photo-pill-badge">
                 <span className="live-dot" />
-                <span>LEADERSHIP</span>
+                <span>{founder.badge || 'LEADERSHIP'}</span>
               </div>
             </div>
 
             <div className="founder-quick-metrics">
               <div className="quick-metric-item">
-                <span className="metric-label">EXPERIENCE</span>
-                <span className="metric-val">{founder.experience || '8+ Years'}</span>
+                <span className="metric-label">FOCUS AREA</span>
+                <span className="metric-val">{founder.focus || 'Web & Digital'}</span>
               </div>
               <div className="quick-metric-item">
                 <span className="metric-label">LOCATION</span>
-                <span className="metric-val">{founder.location || 'Bengaluru, India'}</span>
+                <span className="metric-val">{founder.location || 'Durg, Chhattisgarh, India'}</span>
               </div>
             </div>
 
@@ -93,8 +105,24 @@ export default function FounderDetailModal({ founder, onClose }) {
                 </svg>
                 <span>LinkedIn</span>
               </a>
+              {safeInstagramUrl && (
+                <a
+                  href={safeInstagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="founder-social-btn"
+                  title="Instagram Profile"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              )}
               <a
-                href={`mailto:${founder.social?.email || 'hello@leovantage.com'}`}
+                href={`mailto:${founder.social?.email || 'info@leovantagewebstudio.com'}`}
                 className="founder-social-btn primary"
                 title="Send Email"
               >
@@ -130,7 +158,7 @@ export default function FounderDetailModal({ founder, onClose }) {
 
             {founder.highlights && founder.highlights.length > 0 && (
               <div className="founder-highlights-block">
-                <h4 className="founder-block-title">KEY EXPERIENCE</h4>
+                <h4 className="founder-block-title">KEY FOCUS</h4>
                 <ul className="founder-highlights-list">
                   {founder.highlights.map((h, i) => (
                     <li key={i}>
@@ -155,7 +183,9 @@ export default function FounderDetailModal({ founder, onClose }) {
 
             <div className="founder-modal-cta-row">
               <a
-                href={`mailto:${founder.social?.email || 'hello@leovantage.com'}?subject=Inquiry%20via%20LeoVantage%20Website`}
+                href={ctaHref}
+                target={whatsappDigits ? '_blank' : undefined}
+                rel={whatsappDigits ? 'noopener noreferrer' : undefined}
                 className="btn-pill-dark"
                 style={{ width: '100%', justifyContent: 'center' }}
               >

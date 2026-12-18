@@ -157,12 +157,12 @@ export default function Footer({ navigate }) {
             <div className="footer-contact-details">
               <div className="footer-contact-item">
                 <span className="footer-contact-icon">📍</span>
-                <span>Bengaluru, Karnataka, India</span>
+                <span>Durg, Chhattisgarh, India</span>
               </div>
               <div className="footer-contact-item">
                 <span className="footer-contact-icon">✉️</span>
-                <a href="mailto:hello@leovantage.com" className="footer-contact-link">
-                  hello@leovantage.com
+                <a href="mailto:info@leovantagewebstudio.com" className="footer-contact-link">
+                  info@leovantagewebstudio.com
                 </a>
               </div>
               <div className="footer-contact-item footer-response-badge">

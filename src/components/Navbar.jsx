@@ -154,9 +154,6 @@ export default function Navbar({ currentRoute, navigate }) {
 
             {/* Nav Actions */}
             <div className="nav-actions">
-              <div className="lang-pill" title="Region selector">
-                <span>IN</span> • <span>EN</span>
-              </div>
               <a
                 href="#/contact"
                 className="btn-nav-cta"

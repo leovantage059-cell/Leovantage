@@ -33,7 +33,7 @@ export const REVIEWS = [
     initials: 'RD',
     project: 'BOLTSHIFT PLATFORM',
     stars: 5,
-    quote: '"Working with Rahul, Gulesh, and Nitin felt like having an elite Silicon Valley engineering team right beside us. Highly recommended."'
+    quote: '"Working with Gulesh and Nitin felt like having an elite Silicon Valley engineering team right beside us. Highly recommended."'
   },
   {
     id: 5,

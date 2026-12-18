@@ -28,23 +28,12 @@ export default function TeamSection({ navigate }) {
           </a>
         </div>
 
-        {/* SVG Definition for Reference Image 2 Scallop 3-Arch Silhouette */}
-        <svg width="0" height="0" style={{ position: 'absolute', pointerEvents: 'none', opacity: 0 }}>
-          <defs>
-            <clipPath id="arch-trio-clip" clipPathUnits="objectBoundingBox">
-              <rect x="0.01" y="0.06" width="0.36" height="0.90" rx="0.18" ry="0.14" />
-              <rect x="0.31" y="0.01" width="0.38" height="0.96" rx="0.19" ry="0.14" />
-              <rect x="0.63" y="0.06" width="0.36" height="0.90" rx="0.18" ry="0.14" />
-            </clipPath>
-          </defs>
-        </svg>
-
-        {/* Reference Image Inspired Clean Founder Cards */}
+        {/* Founder Editorial Cards */}
         <div className="team-grid founder-editorial-grid">
           {FOUNDERS.map((founder, idx) => (
             <div
               key={founder.id}
-              className="founder-card-editorial"
+              className={`founder-card-editorial ${founder.isShowcase ? 'is-founders-showcase' : ''}`}
               style={{ '--card-idx': idx }}
               onClick={() => setSelectedFounder(founder)}
               onKeyDown={(e) => {
@@ -57,14 +46,21 @@ export default function TeamSection({ navigate }) {
               role="button"
               aria-label={`View profile and bio of ${founder.name}, ${founder.role}`}
             >
-              {/* Sculptural Arched Photo Canvas */}
+              {/* Clean Studio Photo Canvas */}
               <div className="founder-card-stage">
+                {founder.badge && (
+                  <div className="founder-stage-badge">
+                    <span className="live-dot" />
+                    <span>{founder.badge}</span>
+                  </div>
+                )}
                 <div className="founder-photo-clip-wrap">
                   <img
                     src={founder.image}
                     alt={founder.name}
                     className="founder-card-photo"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>

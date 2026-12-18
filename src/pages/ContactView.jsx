@@ -103,7 +103,7 @@ export default function ContactView() {
                     type="tel"
                     id="phone"
                     className="form-control"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 95849 40595"
                     value={formData.phone}
                     onChange={handleChange}
                   />
@@ -236,9 +236,8 @@ export default function ContactView() {
                 <strong style={{ display: 'block', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-dark-secondary)' }}>
                   Direct Email
                 </strong>
-                {/* PLACEHOLDER: replace with verified studio email */}
-                <a href="mailto:hello@leovantage.com" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--brand-navy)' }}>
-                  hello@leovantage.com
+                <a href="mailto:info@leovantagewebstudio.com" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--brand-navy)' }}>
+                  info@leovantagewebstudio.com
                 </a>
               </div>
             </div>
@@ -251,11 +250,15 @@ export default function ContactView() {
               </div>
               <div>
                 <strong style={{ display: 'block', fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-dark-secondary)' }}>
-                  Call &amp; WhatsApp
+                  WhatsApp Only
                 </strong>
-                {/* PLACEHOLDER: replace with verified phone number */}
-                <a href="tel:+919876543210" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--brand-navy)' }}>
-                  +91 98765 43210
+                <a
+                  href="https://wa.me/919584940595"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--brand-navy)' }}
+                >
+                  +91 95849 40595
                 </a>
               </div>
             </div>
@@ -265,9 +268,8 @@ export default function ContactView() {
               <div className="map-grid-mesh" />
               <div className="map-pin-pulse">
                 <div className="map-pin-bubble">LEOVANTAGE WEB STUDIO</div>
-                {/* PLACEHOLDER: replace with real city/address */}
                 <span style={{ fontSize: '0.76rem', color: 'var(--brand-lime)', fontWeight: 600 }}>
-                  Bengaluru, Karnataka, India
+                  Durg, Chhattisgarh, India
                 </span>
               </div>
             </div>

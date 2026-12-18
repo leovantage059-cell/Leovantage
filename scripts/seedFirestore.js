@@ -240,9 +240,9 @@ async function runSeed() {
   await seedDoc('site_settings', 'general', {
     agencyName: 'LeoVantage Web Studio',
     tagline: 'PLAN. BUILD. LAUNCH.',
-    supportEmail: 'hello@leovantage.com',
-    phone: '+91 98765 43210',
-    address: 'Bengaluru, Karnataka, India'
+    supportEmail: 'info@leovantagewebstudio.com',
+    phone: '+91 95849 40595',
+    address: 'Durg, Chhattisgarh, India'
   });
   summary.settings++;
 

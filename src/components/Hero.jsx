@@ -2,11 +2,29 @@ import React, { useRef, useEffect, useState } from 'react';
 import { usePrefersReducedMotion } from '../utils/motion';
 import { getSiteHero } from '../services/publicContentService';
 
+const HERO_VIDEO_URL =
+  'https://res.cloudinary.com/hmot4fv1/video/upload/v1797613924/leovantage-intro.mp4';
+
+const formatVideoTime = (seconds) => {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+};
+
 export default function Hero({ navigate }) {
   const heroRef = useRef(null);
   const stageRef = useRef(null);
   const mockupRef = useRef(null);
+  const videoWrapRef = useRef(null);
+  const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isVideoPaused, setIsVideoPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [volume, setVolume] = useState(0.85);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isBottomHover, setIsBottomHover] = useState(false);
   const isPlayingRef = useRef(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [customHero, setCustomHero] = useState(null);
@@ -26,7 +44,7 @@ export default function Hero({ navigate }) {
     const mockup = mockupRef.current;
     if (mockup) {
       if (isPlaying || prefersReduced) {
-        mockup.style.transform = 'rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.02)';
+        mockup.style.transform = 'none';
       } else {
         mockup.style.transform = 'rotateX(16deg) rotateY(-8deg) rotateZ(3deg)';
       }
@@ -177,6 +195,86 @@ export default function Hero({ navigate }) {
     });
   };
 
+  const handleOpenVideo = () => {
+    setIsVideoPaused(false);
+    setIsBottomHover(false);
+    setCurrentTime(0);
+    setIsPlaying(true);
+  };
+
+  const handleVideoMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relY = (e.clientY - rect.top) / rect.height;
+    setIsBottomHover(relY >= 0.72);
+  };
+
+  const handleCloseVideo = (e) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+    setIsPlaying(false);
+  };
+
+  const togglePlayPause = (e) => {
+    e.stopPropagation();
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  };
+
+  const toggleMute = (e) => {
+    e.stopPropagation();
+    const vid = videoRef.current;
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (!nextMuted && volume === 0) {
+      setVolume(0.5);
+      if (vid) vid.volume = 0.5;
+    }
+    if (vid) {
+      vid.muted = nextMuted;
+    }
+  };
+
+  const handleVolumeChange = (e) => {
+    e.stopPropagation();
+    const nextVolume = parseFloat(e.target.value);
+    setVolume(nextVolume);
+    const shouldMute = nextVolume === 0;
+    setIsMuted(shouldMute);
+    if (videoRef.current) {
+      videoRef.current.volume = nextVolume;
+      videoRef.current.muted = shouldMute;
+    }
+  };
+
+  const handleSeek = (e) => {
+    e.stopPropagation();
+    const nextTime = parseFloat(e.target.value);
+    setCurrentTime(nextTime);
+    if (videoRef.current) {
+      videoRef.current.currentTime = nextTime;
+    }
+  };
+
+  const handleFullscreen = (e) => {
+    e.stopPropagation();
+    const container = videoWrapRef.current;
+    const vid = videoRef.current;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (container?.requestFullscreen) {
+      container.requestFullscreen().catch(() => {});
+    } else if (vid?.webkitEnterFullscreen) {
+      vid.webkitEnterFullscreen();
+    }
+  };
+
   return (
     <section className={`hero-section ${isLoaded ? 'hero-revealed' : ''}`} id="heroSection" ref={heroRef}>
       {/* Dynamic Ambient Purple Glow Atmosphere */}
@@ -281,21 +379,37 @@ export default function Hero({ navigate }) {
             {/* Display Screen */}
             <div className="laptop-screen">
               {isPlaying ? (
-                <div className="embedded-video-wrap">
-                  <iframe
-                    className="laptop-video-iframe"
-                    src="https://www.youtube.com/embed/s2HYl12gmOY?autoplay=1&enablejsapi=1&rel=0&modestbranding=1"
-                    title="LeoVantage Web Studio Video"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
+                <div
+                  className="embedded-video-wrap"
+                  ref={videoWrapRef}
+                  onMouseMove={handleVideoMouseMove}
+                  onMouseLeave={() => setIsBottomHover(false)}
+                  onTouchStart={() => setIsBottomHover(true)}
+                >
+                  <video
+                    ref={videoRef}
+                    className="laptop-video-player"
+                    src={HERO_VIDEO_URL}
+                    poster="/hero-video-thumbnail.webp"
+                    autoPlay
+                    playsInline
+                    muted={isMuted}
+                    preload="metadata"
+                    onClick={togglePlayPause}
+                    onPlay={() => setIsVideoPaused(false)}
+                    onPause={() => setIsVideoPaused(true)}
+                    onLoadedMetadata={(e) => {
+                      const vid = e.currentTarget;
+                      vid.volume = volume;
+                      setDuration(vid.duration || 0);
+                    }}
+                    onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
+                    onEnded={() => setIsVideoPaused(true)}
                   />
                   <button
                     type="button"
-                    className="btn-close-video"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsPlaying(false);
-                    }}
+                    className={`btn-close-video ${isVideoPaused ? 'is-visible' : ''}`}
+                    onClick={handleCloseVideo}
                     title="Close Video"
                     aria-label="Close video"
                   >
@@ -304,37 +418,127 @@ export default function Hero({ navigate }) {
                       <line x1="6" y1="6" x2="18" y2="18" />
                     </svg>
                   </button>
+
+                  <div
+                    className={`video-controls-bar ${isBottomHover || isVideoPaused ? 'is-visible' : ''}`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      type="button"
+                      className="vc-btn"
+                      onClick={togglePlayPause}
+                      title={isVideoPaused ? 'Play' : 'Pause'}
+                      aria-label={isVideoPaused ? 'Play video' : 'Pause video'}
+                    >
+                      {isVideoPaused ? (
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <polygon points="6,4 20,12 6,20" />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                          <rect x="6" y="4" width="4" height="16" rx="1" />
+                          <rect x="14" y="4" width="4" height="16" rx="1" />
+                        </svg>
+                      )}
+                    </button>
+
+                    <span className="vc-time">
+                      {formatVideoTime(currentTime)} / {formatVideoTime(duration)}
+                    </span>
+
+                    <input
+                      type="range"
+                      className="vc-seek-slider"
+                      min={0}
+                      max={duration || 0}
+                      step="0.1"
+                      value={currentTime}
+                      onChange={handleSeek}
+                      style={{
+                        '--progress': `${duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0}%`
+                      }}
+                      aria-label="Seek video"
+                    />
+
+                    <div className="vc-volume-group">
+                      <button
+                        type="button"
+                        className="vc-btn"
+                        onClick={toggleMute}
+                        title={isMuted || volume === 0 ? 'Unmute' : 'Mute'}
+                        aria-label={isMuted || volume === 0 ? 'Unmute video' : 'Mute video'}
+                      >
+                        {isMuted || volume === 0 ? (
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
+                            <line x1="23" y1="9" x2="17" y2="15" />
+                            <line x1="17" y1="9" x2="23" y2="15" />
+                          </svg>
+                        ) : volume < 0.5 ? (
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                          </svg>
+                        )}
+                      </button>
+
+                      <input
+                        type="range"
+                        className="vc-volume-slider"
+                        min={0}
+                        max={1}
+                        step="0.05"
+                        value={isMuted ? 0 : volume}
+                        onChange={handleVolumeChange}
+                        style={{
+                          '--progress': `${(isMuted ? 0 : volume) * 100}%`
+                        }}
+                        aria-label="Volume"
+                        title={`Volume: ${Math.round((isMuted ? 0 : volume) * 100)}%`}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      className="vc-btn"
+                      onClick={handleFullscreen}
+                      title="Fullscreen"
+                      aria-label="Toggle fullscreen"
+                    >
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 3 21 3 21 9" />
+                        <polyline points="9 21 3 21 3 15" />
+                        <line x1="21" y1="3" x2="14" y2="10" />
+                        <line x1="3" y1="21" x2="10" y2="14" />
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <>
-                  <div className="mock-topbar">
-                    <div className="mock-dots">
-                      <span className="mock-dot red" />
-                      <span className="mock-dot yellow" />
-                      <span className="mock-dot green" />
-                    </div>
-                    <div className="mock-nav-pills">
-                      <span className="mock-nav-pill" />
-                      <span className="mock-nav-pill" />
-                      <span className="mock-nav-pill" />
-                    </div>
-                  </div>
-
-                  <div className="mock-screen-hero">
-                    <div className="mock-headline">LEOVANTAGE ENGINE</div>
-                    <div className="mock-subtext" />
-                    <div className="mock-btn" />
-                  </div>
+                  <img
+                    src="/hero-video-thumbnail.webp"
+                    alt="LeoVantage Web Studio — Agency Intro Video Preview"
+                    className="mock-thumbnail-img"
+                    loading="eager"
+                    decoding="async"
+                  />
 
                   {/* Video Overlay Preview State */}
                   <div
                     className="mock-video-overlay"
-                    onClick={() => setIsPlaying(true)}
+                    onClick={handleOpenVideo}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
-                        setIsPlaying(true);
+                        handleOpenVideo();
                       }
                     }}
                     aria-label="Play video showreel"
@@ -346,7 +550,7 @@ export default function Hero({ navigate }) {
                         className="mock-play-btn"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setIsPlaying(true);
+                          handleOpenVideo();
                         }}
                         title="Watch Video"
                         aria-label="Play video with sound"
